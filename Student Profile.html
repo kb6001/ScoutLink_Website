@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Student Profile - ScoutLink</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="Style.css" />
+  <style>
+    /* Add temporary styling for layout consistency */
+    
+    /* Utility class to hide elements */
+    .hidden {
+      display: none !important;
+    }
+    
+    /* Styles for the main profile section and form */
+    .profile-section form {
+      /* Remove inline flex styles on the form, use structural CSS */
+      display: flex;
+      flex-direction: column;
+      gap: 15px; /* Vertical spacing between labels */
+    }
+    
+    .profile-section form label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: bold;
+      padding-bottom: 5px; /* Spacing for the fields */
+      border-bottom: 1px dashed #ccc; /* Separator line for clarity */
+    }
+    
+    .profile-section form input[type="text"],
+    .profile-section form input[type="email"],
+    .profile-section form input[type="date"] {
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      flex-grow: 1; 
+      max-width: 60%; /* Keeps the input field from getting too wide */
+    }
+
+    /* Styles for the profile photo upload section */
+    .profile-photo-container {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 25px;
+      padding: 15px;
+      border: 1px solid #eee;
+      border-radius: 8px;
+    }
+
+    .profile-photo-preview {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 3px solid #F9A825; /* ScoutLink accent color for border */
+      object-fit: cover;
+    }
+    
+    /* Style the main profile section for better centering */
+    .profile-section {
+        max-width: 800px; 
+        margin: 100px auto; 
+        padding: 24px;
+        text-align: left;
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-container">
+      <span class="brand">
+        <a href="Home.html">
+          <img src="images/ScoutLink Logo.PNG" class="logo" alt="ScoutLink" />
+          <span class="brand-name">ScoutLink</span>
+        </a>
+      </span>
+      <nav class="nav-links">
+        <a href="About_Lgd_Std.html">About</a>
+        <a href="Recruitment Student.html">Recruitment</a>
+        <a href="Contact_Lgd.html">Contact Us</a>
+        
+        <a href="Login (main).html" id="loginBtn" class="login-link hidden">Login/Sign Up</a>
+        
+        <a href="Student Profile.html" id="profilePic" class="profile-pic-link">
+          <img src="C:\Users\kyleb\OneDrive\Documents\Lecture Notes- year 3\Project Presentation\ScoutLink_Website\Images\1ec81f8e-30f2-4bdd-a839-e4b2b9317670.JPG" 
+             id="profileImg" class="round-profile-img" alt="Profile Photo" />
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="profile-section">
+    <h1>My Student Profile</h1>
+    
+    <form id="studentProfileForm">
+      
+      <div class="profile-photo-container">
+        <label for="profilePhotoInput">Profile Photo:</label>
+        <img src="C:\Users\kyleb\OneDrive\Documents\Lecture Notes- year 3\Project Presentation\ScoutLink_Website\Images\1ec81f8e-30f2-4bdd-a839-e4b2b9317670.JPG" id="profilePhotoPreview" class="profile-photo-preview" alt="Profile Preview" />
+        <input type="file" id="profilePhotoInput" name="profilePhoto" accept="image/*" />
+        <small>Accepted formats: JPG, PNG. Max size: 2MB.</small>
+      </div>
+
+      <label>
+        Full Name: 
+        <input type="text" name="name" value="Kyle" required />
+      </label>
+      
+      <label>
+        Surname: 
+        <input type="text" name="surname" value="Bowers" required />
+      </label>
+      
+      <label>
+        ID Number: 
+        <input type="text" name="idNumber" value="9801155000084" required />
+      </label>
+      
+      <label>
+        Email: 
+        <input type="email" name="email" value="kyle.smith@example.com" required />
+      </label>
+      
+      <label>
+        Date of Birth: 
+        <input type="date" name="dob" value="1998-01-15" required />
+      </label>
+      
+      <label>
+        Current School/University: 
+        <input type="text" name="school" value="University of Technology" required />
+      </label>
+      
+      <label>
+        Grade/Year of Study: 
+        <input type="text" name="grade" value="3rd Year (BSc Comp Sci)" required />
+      </label>
+      
+      <label>
+        Sports (comma separated): 
+        <input type="text" name="sports" value="Soccer, Running, Basketball" />
+      </label>
+      
+      <button type="submit">Save Profile</button>
+    </form>
+    
+  </section>
+
+  <footer class="footer"><p>© 2025 ScoutLink. All rights reserved.</p></footer>
+
+  <script src="Script.js"></script>
+  <script>
+    // Define the placeholder image source
+    const PROFILE_IMAGE_SOURCE = "images/placeholder-student.jpg"; 
+
+    document.addEventListener("DOMContentLoaded", function() {
+      const loginBtn = document.getElementById("loginBtn");
+      const profilePic = document.getElementById("profilePic");
+      const profileImgNav = document.getElementById("profileImg");
+      const profilePhotoInput = document.getElementById('profilePhotoInput');
+      const profilePhotoPreview = document.getElementById('profilePhotoPreview');
+      
+      // --- 1. Navbar Login/Profile Switch Logic (Hardcoded to Logged In) ---
+      // This logic is necessary to ensure the links behave as intended after the HTML restructuring
+      if (loginBtn) {
+        loginBtn.classList.add("hidden");
+      }
+      if (profilePic) {
+        profilePic.classList.remove("hidden");
+      }
+      // Set the initial image source for the navbar icon
+      if (profileImgNav) {
+          profileImgNav.src = PROFILE_IMAGE_SOURCE;
+      }
+      
+      // --- 2. Profile Photo Preview Logic ---
+      // Set the initial preview image for the main section
+      if (profilePhotoPreview) {
+          profilePhotoPreview.src = PROFILE_IMAGE_SOURCE;
+      }
+
+      // Listener for the file input change to update the preview
+      profilePhotoInput.addEventListener('change', function(e) {
+          const file = e.target.files[0];
+          if (file) {
+              const reader = new FileReader();
+              reader.onload = function(event) {
+                  profilePhotoPreview.src = event.target.result;
+                  // Update the navbar profile photo preview too
+                  profileImgNav.src = event.target.result; 
+              }
+              reader.readAsDataURL(file);
+          }
+      });
+
+      // --- 3. Existing Form Submission Handler ---
+      document.getElementById("studentProfileForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        alert("Profile saved!");
+        // TODO: Submit profile update to backend
+      });
+    });
+  </script>
+</body>
+</html>

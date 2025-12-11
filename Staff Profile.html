@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Staff Profile - ScoutLink</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="Style.css" />
+  <style>
+    /* Basic inline CSS to structure the form better for hardcoding */
+    .profile-section form label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+      font-weight: bold;
+    }
+    .profile-section form input[type="text"],
+    .profile-section form input[type="email"],
+    .profile-section form input[type="date"],
+    .profile-section form input[type="file"] {
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      flex-grow: 1; /* Allows input to take up available space */
+      max-width: 60%; /* Keeps the input field from getting too wide */
+    }
+    .profile-photo-container {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .profile-photo-preview {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 3px solid #F9A825; /* ScoutLink accent color for border */
+      object-fit: cover;
+    }
+    /* CSS to initially hide the profile photo link */
+    .hidden {
+      display: none !important;
+    }
+    /* CSS for the profile photo in the navigation bar */
+    .round-profile-img {
+      width: 40px; /* Adjust size as needed */
+      height: 40px; /* Adjust size as needed */
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #fff; /* Optional: adds a white border */
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-container">
+      <span class="brand">
+        <img src="images/ScoutLink Logo.PNG" class="logo" alt="ScoutLink" />
+        <span class="brand-name">ScoutLink</span>
+      </span>
+      <nav class="nav-links">
+        <a href="about.html">About</a>
+        <a href="Recruitment Staff.html">Recruitment</a>
+        <a href="contact.html">Contact Us</a>
+        
+        <a href="login-main.html" id="loginBtn" class="login-link">Login/Sign Up</a>
+        
+        <a href="staff-profile.html" id="profilePic" class="profile-pic-link hidden">
+          <img src="" id="profileImg" class="round-profile-img" alt="Profile Photo" />
+        </a>
+      </nav>
+    </div>
+  </header>
+  <section class="profile-section" style="max-width:900px; margin:100px auto; padding:24px; text-align:left">
+    <h1>Staff Profile</h1>
+    <form id="staffProfileForm">
+      
+      <div class="profile-photo-container">
+        <label for="profilePhotoInput">Profile Photo:</label>
+        <img src="images/placeholder-jane-doe.jpg" id="profilePhotoPreview" class="profile-photo-preview" alt="Profile Preview" />
+        <input type="file" id="profilePhotoInput" name="profilePhoto" accept="image/*" />
+        <small>Accepted formats: JPG, PNG. Max size: 2MB.</small>
+      </div>
+      
+      <label>
+        Full Name: 
+        <input type="text" name="name" value="Jane" required />
+      </label><br/>
+      
+      <label>
+        Surname: 
+        <input type="text" name="surname" value="Doe" required />
+      </label><br/>
+      
+      <label>
+        ID Number: 
+        <input type="text" name="idNumber" value="9001015000087" required />
+      </label><br/>
+      
+      <label>
+        Email: 
+        <input type="email" name="email" value="jane.doe@scoutlink.edu" required />
+      </label><br/>
+      
+      <label>
+        Date of Birth: 
+        <input type="date" name="dob" value="1990-01-01" required />
+      </label><br/>
+      
+      <label>
+        University: 
+        <input type="text" name="university" value="University of Technology" required />
+      </label><br/>
+      
+      <label>
+        Staff ID: 
+        <input type="text" name="staffId" value="SL8973A" required />
+      </label><br/>
+      
+      <label>
+        Previous Schools/Universities: 
+        <input type="text" name="previousSchools" value="Central High School, UCT" />
+      </label><br/>
+      
+      <button type="submit">Save Profile</button>
+      
+    </form>
+  </section>
+  <footer class="footer">
+    <p>© 2025 ScoutLink. All rights reserved.</p>
+  </footer>
+  <script src="Script.js"></script>
+  <script>
+    // Define the image source for the logged-in user in the navbar
+    const PROFILE_IMAGE_SOURCE = "images/placeholder-jane-doe.jpg"; // Use the same image as the profile preview
+    
+    document.addEventListener('DOMContentLoaded', () => {
+        const loginBtn = document.getElementById('loginBtn');
+        const profilePicLink = document.getElementById('profilePic');
+        const profileImg = document.getElementById('profileImg');
+        const input = document.getElementById('profilePhotoInput');
+        const preview = document.getElementById('profilePhotoPreview');
+
+        // --- 1. Login/Profile Switch Logic (Hardcoded to Logged In) ---
+        // Assuming the user is logged in, hide the login button and show the profile picture
+        loginBtn.classList.add('hidden');
+        profilePicLink.classList.remove('hidden');
+        profileImg.src = PROFILE_IMAGE_SOURCE; // Set the profile photo in the navbar
+
+        // --- 2. Profile Photo Preview Logic ---
+        // Set the initial preview image (since we hardcoded the value)
+        preview.src = PROFILE_IMAGE_SOURCE;
+        
+        // Listener for the file input change to update the preview
+        input.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    preview.src = event.target.result;
+                    // Optional: Update the navbar profile photo preview too
+                    profileImg.src = event.target.result; 
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // --- 3. Existing Form Submission Logic ---
+        document.getElementById("staffProfileForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          alert("Profile saved successfully!");
+          // TODO: Send updated info and photo file to backend on save
+        });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up as Student - ScoutLink</title>
+  <link rel="stylesheet" href="Style.css">
+  <script src="Script.js"></script>
+</head>
+<body>
+<header class="navbar">
+  <div class="nav-container">
+    <a href="Home.html" class="brand">
+      <img src="images/ScoutLink Logo.PNG" class="logo" alt="ScoutLink logo">
+      <span class="brand-name">ScoutLink</span>
+    </a>
+    <nav class="nav-links">
+      <a href="About.html">About</a>
+      <a href="Recruitment.html">Recruitment</a>
+      <a href="Contact.html">Contact Us</a>
+      <a href="Login (main).html" class="login-link">Login/Sign Up</a>
+    </nav>
+  </div>
+</header>
+
+<section class="signup-section" style="max-width:410px;margin:100px auto;text-align:center;">
+  <h1>Sign Up as a Student</h1>
+  <form id="signupForm" style="display:flex;flex-direction:column;gap:12px;">
+  <input type="text" name="name" placeholder="Name" required>
+  <input type="text" name="surname" placeholder="Surname" required>
+  <input type="text" name="sports" placeholder="Sport/s" required>
+  <input type="email" name="email" placeholder="Email" required>
+  <input type="date" name="dob" placeholder="Date of Birth" required>
+  <input type="text" name="idnumber" placeholder="ID Number" required>
+  <input type="text" name="school" placeholder="School/University" required>
+  <input type="text" name="grade" placeholder="Grade/Year of Study" required>
+  <input type="text" name="city" placeholder="City/Town" required>
+  <input type="text" name="province" placeholder="Province" required>
+  <input type="password" name="password" placeholder="Password" required>
+  <input type="hidden" name="usertype" value="student">
+  <button type="submit">Create Account</button>
+  <a href="Sign up main.html" style="color:#F9A825;">Cancel</a>
+</form>
+
+</section>
+
+<footer class="footer">© 2025 ScoutLink. All rights reserved.</footer>
+
+<script src="Script.js"></script>
+<script>
+    // Assuming you have no other scripts in this file, we will add the logic here.
+    // If you are using 'Script.js' for the main logic, you should put this inside there instead.
+
+    document.getElementById('signupForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // --- TODO: REAL ACCOUNT CREATION/API CALL GOES HERE ---
+        // In a real application, you would send the form data to your server first.
+        
+        // Simulating a successful account creation:
+        alert("Account created successfully! Redirecting to your profile.");
+        
+        // REDIRECTION LINE: This is the crucial line that redirects the user.
+        // Assuming your profile page is named 'Student Profile.html'
+        window.location.href = 'Student Profile.html';
+    });
+</script>
+</body>
+</html>

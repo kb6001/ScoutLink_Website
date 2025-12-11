@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sign Up Staff - ScoutLink</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="Style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-container">
+      <span class="brand">
+        <img src="images/ScoutLink Logo.PNG" class="logo" alt="ScoutLink" />
+        <span class="brand-name">ScoutLink</span>
+      </span>
+      <nav class="nav-links">
+        <a href="about.html">About</a>
+        <a href="recruitment.html">Recruitment</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="login-main.html" id="loginBtn" class="login-link">Login/Sign Up</a>
+        <a href="#" id="profilePic" class="profile-pic-link hidden">
+          <img src="" id="profileImg" class="round-profile-img" alt="Profile Photo" />
+        </a>
+      </nav>
+    </div>
+  </header>
+  <section class="signup-section" style="max-width:440px; margin: 100px auto; text-align:center;">
+    <h1>Sign Up as University Staff</h1>
+    <form id="signupStaffForm" style="display: flex; flex-direction: column; gap: 15px;">
+  <input type="text" name="name" placeholder="Full Name" required />
+  <input type="text" name="surname" placeholder="Surname" required />
+  <input type="email" name="email" placeholder="Email" required />
+  <input type="date" name="dob" placeholder="Date of Birth" required />
+  <input type="text" name="staffId" placeholder="Staff ID" required />
+  <input type="text" name="university" placeholder="Current University" required />
+  <input type="password" name="password" placeholder="Password" required />
+  <button type="submit">Create Account</button>
+  <a href="Sign up main.html" class="cancel-link" style="color:#F9A825; text-align:center;">Cancel</a>
+</form>
+
+  </section>
+  <footer class="footer">
+    <p>© 2025 ScoutLink. All rights reserved.</p>
+  </footer>
+  <script src="Script.js"></script>
+  <script>
+    document.getElementById("signupStaffForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      // Collect and submit data to backend here
+      alert("Staff account created! Redirecting to home.");
+      localStorage.setItem("loggedIn", "true");
+      localStorage.setItem("userType", "staff");
+      // Example profile photo
+      localStorage.setItem("profilePhotoUrl", "images/default-staff.png");
+      window.location.href = "home.html";
+    });
+  </script>
+</body>
+</html>

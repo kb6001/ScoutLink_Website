@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Recruitment - University Staff - ScoutLink</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="Style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-container">
+            <a href="home.html" class="brand-link">
+        <img src="images/ScoutLink Logo.PNG" alt="ScoutLink logo" class="logo" />
+        <span class="brand-name">ScoutLink</span>
+      </a>
+      <nav class="nav-links">
+        <a href="about.html">About</a>
+        <a href="recruitment.html">Recruitment</a>
+        <a href="contact.html">Contact Us</a>
+        
+                <a href="login-main.html" id="loginBtn" class="login-link">Login/Sign Up</a>
+        
+                <a href="Staff Profile.html" id="profilePic" class="profile-pic-link hidden">
+                    <img src="images/staff-profile.jpg" id="profileImg" alt="Profile Photo" class="round-profile-img" />
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="recruitment-section" style="max-width: 900px; margin: 100px auto; padding: 20px;">
+    <h1>Search Players & Stats</h1>
+    <form id="searchForm" style="display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-end;">
+      <label>
+        Province:
+        <select name="province" style="padding: 8px; border-radius: 4px; border: 1px solid #ccc;">
+          <option value="">All</option>
+          <option value="Eastern Cape">Eastern Cape</option>
+          <option value="Free State">Free State</option>
+          <option value="Gauteng">Gauteng</option>
+          <option value="KwaZulu-Natal">KwaZulu-Natal</option>
+          <option value="Limpopo">Limpopo</option>
+          <option value="Mpumalanga">Mpumalanga</option>
+          <option value="Northern Cape">Northern Cape</option>
+          <option value="North West">North West</option>
+          <option value="Western Cape">Western Cape</option>
+        </select>
+      </label>
+
+      <label>
+        Sport:
+        <select name="sport" style="padding: 8px; border-radius: 4px; border: 1px solid #ccc;">
+          <option value="">All</option>
+          <option value="Cricket">Cricket</option>
+          <option value="Hockey">Hockey</option>
+          <option value="Rugby">Rugby</option>
+          <option value="Netball">Netball</option>
+          <option value="Soccer">Soccer</option>
+        </select>
+      </label>
+
+      <button type="submit" style="padding: 12px; background-color: #F9A825; border: none; color: white; font-weight: bold; font-size: 1rem; border-radius: 6px; cursor: pointer;">
+        Search
+      </button>
+    </form>
+
+    <div id="results" style="margin-top: 30px;">
+          </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2025 ScoutLink. All rights reserved.</p>
+  </footer>
+
+  <script src="Script.js"></script>
+  <script>
+    // Hardcoded data for the Western Cape Cricket search simulation
+    const mockCricketData = [
+        { 
+            name: "Lwando Mkhize", 
+            sport: "Cricket", 
+            province: "Western Cape", 
+            statsSummary: "Batting Avg: 45.2, SR: 120, Centuries: 3"
+        },
+        { 
+            name: "Zoe van Wyk", 
+            sport: "Cricket", 
+            province: "Western Cape", 
+            statsSummary: "Wickets: 25, Econ: 4.8, Best: 5/35"
+        },
+        { 
+            name: "Adam Fredericks", 
+            sport: "Cricket", 
+            province: "Western Cape", 
+            statsSummary: "Runs: 890, Catches: 12, Batting Avg: 38.5"
+        },
+        { 
+            name: "Thandiwe Zulu", 
+            sport: "Cricket", 
+            province: "Western Cape", 
+            statsSummary: "Wickets: 32, Runs: 150, All-Rounder"
+        },
+        { 
+            name: "Riaan Pretorius", 
+            sport: "Cricket", 
+            province: "Western Cape", 
+            statsSummary: "Centuries: 1, Fifties: 7, High Score: 105"
+        }
+    ];
+    
+    // Function to generate the HTML table from data
+    function renderTable(data) {
+        let html = '<table style="width: 100%; border-collapse: collapse; text-align: left;">';
+        html += `<tr style="background:#F9A825; color:#fff;">
+            <th style="padding: 12px; border: 1px solid #ddd;">Name</th>
+            <th style="padding: 12px; border: 1px solid #ddd;">Sport</th>
+            <th style="padding: 12px; border: 1px solid #ddd;">Province</th>
+            <th style="padding: 12px; border: 1px solid #ddd;">Stats Summary</th>
+        </tr>`;
+
+        data.forEach(player => {
+            html += `<tr>
+                <td style="padding: 10px; border: 1px solid #eee;">${player.name}</td>
+                <td style="padding: 10px; border: 1px solid #eee;">${player.sport}</td>
+                <td style="padding: 10px; border: 1px solid #eee;">${player.province}</td>
+                <td style="padding: 10px; border: 1px solid #eee;">${player.statsSummary}</td>
+            </tr>`;
+        });
+
+        html += '</table>';
+        return html;
+    }
+
+    document.getElementById("searchForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const form = e.target;
+        // Use .value to correctly retrieve the selected text/value
+        const province = form.province.value; 
+        const sport = form.sport.value;
+
+        const resultsDiv = document.getElementById("results");
+        resultsDiv.innerHTML = "<p>Searching...</p>";
+        
+        // --- SIMULATION LOGIC ---
+        // Simulate search success only for Western Cape and Cricket
+        if (province === 'Western Cape' && sport === 'Cricket') {
+            // Simulate a delay for loading
+            setTimeout(() => {
+                resultsDiv.innerHTML = renderTable(mockCricketData);
+            }, 500); 
+        } else {
+            // Display a message for other search criteria
+            setTimeout(() => {
+                 resultsDiv.innerHTML = `<p>Simulated search results: Showing results for Western Cape and Cricket only. Your current search was for: <b>${province || 'All Provinces'}</b> and <b>${sport || 'All Sports'}</b>.</p>`;
+            }, 500);
+        }
+    });
+
+    // JavaScript for logged-in staff navbar appearance
+    document.addEventListener("DOMContentLoaded", function() {
+        const loginBtn = document.getElementById("loginBtn");
+        const profilePic = document.getElementById("profilePic");
+
+        if (loginBtn) {
+            loginBtn.classList.add("hidden"); // Hide Login
+        }
+
+        if (profilePic) {
+            profilePic.classList.remove("hidden"); // Show Profile
+            profilePic.href = "Staff Profile.html"; // Link to the staff profile
+        }
+    });
+  </script>
+</body>
+</html>

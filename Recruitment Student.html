@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recruitment | Upload Stats - ScoutLink</title> 
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="page-home">
+
+<header class="navbar">
+  <div class="nav-container">
+        <a href="Home.html" class="brand-link">
+      <img src="images/ScoutLink Logo.PNG" class="logo" alt="ScoutLink logo">
+      <span class="brand-name">ScoutLink</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="About_Lgd_Std.html">About</a>
+      <a href="Recruitment Student.html">Recruitment</a>
+      <a href="Contact_Lgd.html">Contact Us</a>
+      
+            <a href="Login (main).html" id="loginBtn" class="login-link">Login/Sign Up</a>
+      
+            <a href="Student Profile.html" id="profilePic" class="profile-pic-link hidden">
+        <img src="C:\Users\kyleb\OneDrive\Documents\Lecture Notes- year 3\Project Presentation\ScoutLink_Website\Images\1ec81f8e-30f2-4bdd-a839-e4b2b9317670.JPG" 
+           id="profileImg" class="round-profile-img" alt="Profile Photo" />
+      </a>
+    </nav>
+  </div>
+</header>
+
+<section class="recruitment-section" style="max-width: 600px; margin: 50px auto; padding: 20px; border: 1px solid #ddd; border-radius: 6px; background: #f9f9f9;">
+  <h1 style="text-align:center; color:#F9A825;">Upload Your Sports Stats</h1>
+  <form id="statsUpload" style="display: flex; flex-direction: column; gap: 15px;">
+
+    <label style="font-weight: bold;">Sport:</label>
+    <select id="sportSelect" name="sport" onchange="showRelevantFields()" required style="padding: 8px; border-radius: 4px; border: 1px solid #ccc;">
+      <option value="">Select Sport</option>
+      <option value="cricket">Cricket</option>
+      <option value="hockey">Hockey</option>
+      <option value="rugby">Rugby</option>
+          </select>
+
+    <div id="cricketFields" style="display:none; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+      <label>Matches Played:<input type="number" id="matches" name="matches" min="0" style="margin-left: 10px; width: 80px;" /></label><br>
+      <label>Runs Scored:<input type="number" id="runs" name="runs" min="0" style="margin-left: 29px; width: 80px;" /></label><br>
+      <label>Wickets Taken:<input type="number" id="wickets" name="wickets" min="0" style="margin-left: 10px; width: 80px;" /></label>
+    </div>
+
+    <div id="hockeyFields" style="display:none; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+      <label>Goals Scored:<input type="number" id="goals" name="goals" min="0" style="margin-left: 10px; width: 80px;" /></label><br>
+      <label>Assists:<input type="number" id="assists" name="assists" min="0" style="margin-left: 60px; width: 80px;" /></label>
+    </div>
+
+    <div id="rugbyFields" style="display:none; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+      <label>Tries Scored:<input type="number" id="tries" name="tries" min="0" style="margin-left: 10px; width: 80px;" /></label><br>
+      <label>Conversions:<input type="number" id="conversions" name="conversions" min="0" style="margin-left: 35px; width: 80px;" /></label>
+    </div>
+
+    <button type="submit" style="padding: 12px; background-color: #F9A825; border: none; color: white; font-weight: bold; font-size: 1rem; border-radius: 6px; cursor: pointer;">
+      Upload Stats
+    </button>
+  </form>
+</section>
+
+<script>
+  function showRelevantFields() {
+    // hide all
+    document.getElementById('cricketFields').style.display = 'none';
+    document.getElementById('hockeyFields').style.display = 'none';
+    document.getElementById('rugbyFields').style.display = 'none';
+
+    // show selected
+    const sport = document.getElementById('sportSelect').value;
+    if (sport === 'cricket') {
+      document.getElementById('cricketFields').style.display = 'block';
+    } else if (sport === 'hockey') {
+      document.getElementById('hockeyFields').style.display = 'block';
+    } else if (sport === 'rugby') {
+      document.getElementById('rugbyFields').style.display = 'block';
+    }
+  }
+
+  document.getElementById('statsUpload').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const sport = document.getElementById('sportSelect').value;
+    let stats = { sport: sport };
+
+    if (sport === 'cricket') {
+      stats.matches = document.getElementById('matches').value;
+      stats.runs = document.getElementById('runs').value;
+      stats.wickets = document.getElementById('wickets').value;
+    } else if (sport === 'hockey') {
+      stats.goals = document.getElementById('goals').value;
+      stats.assists = document.getElementById('assists').value;
+    } else if (sport === 'rugby') {
+      stats.tries = document.getElementById('tries').value;
+      stats.conversions = document.getElementById('conversions').value;
+    }
+
+    alert('Stats for ' + sport + ' submitted: ' + JSON.stringify(stats));
+    // TODO: Submit 'stats' to your backend API here
+  });
+</script>
+<script>
+    // JavaScript to show profile icon and hide login link when the user is "logged in"
+    document.addEventListener("DOMContentLoaded", function() {
+      const loginBtn = document.getElementById("loginBtn");
+      const profilePic = document.getElementById("profilePic");
+
+      if (loginBtn) {
+        loginBtn.classList.add("hidden"); // Hide Login
+      }
+
+      if (profilePic) {
+        profilePic.classList.remove("hidden"); // Show Profile
+        profilePic.href = "Student Profile.html"; // Ensure clicking the icon goes to the profile
+      }
+    });
+  </script>
+</body>
+</html>

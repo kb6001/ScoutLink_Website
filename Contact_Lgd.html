@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | ScoutLink</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="navbar">
+  <div class="nav-container">
+        <a href="Home.html" class="brand-link">
+      <img src="images/ScoutLink Logo.PNG" class="logo" alt="ScoutLink logo">
+      <span class="brand-name">ScoutLink</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="About_Lgd_Std.html">About</a>
+      <a href="Recruitment Student.html">Recruitment</a>
+      <a href="Contact_Lgd.html">Contact Us</a>
+      
+            <a href="Login (main).html" id="loginBtn" class="login-link">Login/Sign Up</a>
+      
+            <a href="Student Profile.html" id="profilePic" class="profile-pic-link hidden">
+                <img src="C:\Users\kyleb\OneDrive\Documents\Lecture Notes- year 3\Project Presentation\ScoutLink_Website\Images\1ec81f8e-30f2-4bdd-a839-e4b2b9317670.JPG" 
+           id="profileImg" class="round-profile-img" alt="Profile Photo" />
+      </a>
+    </nav>
+  </div>
+</header>
+
+  <section class="contact-section">
+    <h1>Contact Us</h1>
+    <p>We’d love to hear from you. Whether you’re a student-athlete or a university representative, feel free to reach out using the form below.</p>
+
+    <form class="contact-form">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea placeholder="Your Message" rows="5" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <footer class="footer">
+    <p>© 2025 ScoutLink. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // JavaScript to show profile icon and hide login link when the user is "logged in"
+    document.addEventListener("DOMContentLoaded", function() {
+      const loginBtn = document.getElementById("loginBtn");
+      const profilePic = document.getElementById("profilePic");
+
+      if (loginBtn) {
+        loginBtn.classList.add("hidden"); // Hide Login
+      }
+
+      if (profilePic) {
+        profilePic.classList.remove("hidden"); // Show Profile
+        profilePic.href = "Student Profile.html"; // Ensure clicking the icon goes to the profile
+      }
+    });
+  </script>
+</body>
+</html>
